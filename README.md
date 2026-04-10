@@ -18,9 +18,21 @@ The patch is re-applied automatically whenever Once updates Fizzy, since the pat
 
 ## Install
 
+The quick way:
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/puffo/once-fizzy-fixer/main/install.sh | sudo bash
 ```
+
+The safer way (recommended) — download, inspect, then run:
+
+```bash
+curl -fsSL -o install.sh https://raw.githubusercontent.com/puffo/once-fizzy-fixer/main/install.sh
+less install.sh
+sudo bash install.sh
+```
+
+You should also inspect [`fizzy-sw-patch.sh`](./fizzy-sw-patch.sh) and [`fizzy-sw-watcher.service`](./fizzy-sw-watcher.service) before running, since the installer downloads them at runtime.
 
 ## Uninstall
 

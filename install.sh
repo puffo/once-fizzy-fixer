@@ -6,7 +6,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/puffo/once-fizzy-fixer/main/install.sh | sudo bash
 #   curl -fsSL https://raw.githubusercontent.com/puffo/once-fizzy-fixer/main/install.sh | sudo bash -s uninstall
 #
-set -e
+set -euo pipefail
 
 REPO_RAW="https://raw.githubusercontent.com/puffo/once-fizzy-fixer/main"
 SCRIPT_DEST="/usr/local/bin/fizzy-sw-patch.sh"

@@ -7,9 +7,9 @@
 #
 # See: https://github.com/basecamp/fizzy/blob/main/app/views/pwa/service_worker.js.erb
 #
-set -e
+set -euo pipefail
 
-CONTAINER=$(docker ps --format '{{.Names}}' | grep '^once-app-fizzy' | head -1)
+CONTAINER=$(docker ps --format '{{.Names}}' | grep '^once-app-fizzy' | head -1 || true)
 
 if [ -z "$CONTAINER" ]; then
   echo "No fizzy container found"
