@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch Docker events and patch Fizzy service worker after updates
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c 'docker events --filter "event=start" --filter "type=container" --format "{{.Actor.Attributes.name}}" | while read name; do if [[ "$name" == once-app-fizzy* ]]; then sleep 5; /usr/local/bin/fizzy-sw-patch.sh; fi; done'
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
